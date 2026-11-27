@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0f0a" />
+  <meta name="description" content="Neon Menu Designer – offline design, recreate from image with Groq, Frida JS export, installable PWA" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>menu_designer_</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="logo">>_ menu_designer_</div>
+      <div class="top-actions">
+        <button id="installBtn" class="btn ghost" hidden>install</button>
+        <button id="genBtn" class="btn neon">> generate</button>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="design">design</button>
+      <button class="tab" data-tab="recreate">recreate</button>
+      <button class="tab" data-tab="export">export</button>
+    </nav>
+
+    <!-- DESIGN -->
+    <section id="tab-design" class="panel">
+      <div class="split">
+        <!-- Left: structure -->
+        <div class="side">
+          <div class="block">
+            <div class="block-head">
+              <span>// CATEGORIES</span>
+              <button id="addCatBtn" class="btn mini">+ add</button>
+            </div>
+            <div id="catList" class="cat-list"></div>
+            <div class="add-row">
+              <button class="btn chip" data-type="button">+ Button</button>
+              <button class="btn chip" data-type="toggle">+ Toggle</button>
+              <button class="btn chip" data-type="slider">+ Slider</button>
+              <button class="btn chip" data-type="mod">+ Mod slot</button>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="block-head"><span>// MENU</span></div>
+            <label class="lbl">title</label>
+            <input type="text" id="menuTitle" value="My Menu" class="input" />
+            <label class="lbl">style</label>
+            <div class="seg">
+              <button class="seg-btn active" data-style="imgui">imgui</button>
+              <button class="seg-btn" data-style="holdable">holdable</button>
+            </div>
+            <label class="lbl">theme color</label>
+            <div class="colors" id="colorDots">
+              <button class="dot active" data-c="#ff2d6a" style="background:#ff2d6a"></button>
+              <button class="dot" data-c="#39ff14" style="background:#39ff14"></button>
+              <button class="dot" data-c="#00d4ff" style="background:#00d4ff"></button>
+              <button class="dot" data-c="#b14eff" style="background:#b14eff"></button>
+              <button class="dot" data-c="#ff9f1c" style="background:#ff9f1c"></button>
+            </div>
+            <label class="lbl">background opacity</label>
+            <input type="range" id="bgOpacity" min="0" max="100" value="45" class="range" />
+          </div>
+        </div>
+
+        <!-- Right: live preview -->
+        <div class="preview-wrap">
+          <div class="preview-win" id="previewWin">
+            <div class="win-title" id="previewTitle">My Menu</div>
+            <div class="win-tabs" id="previewTabs"></div>
+            <div class="win-body" id="previewBody">
+              <div class="empty-preview">click tabs to open categories</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECREATE -->
+    <section id="tab-recreate" class="panel hidden">
+      <div class="block">
+        <p class="hint">Upload a screenshot. Groq will try to rebuild the menu structure + theme.</p>
+        <input type="file" id="imgInput" accept="image/*" class="file" />
+        <div id="imgPreview" class="img-preview hidden"></div>
+        <label class="lbl">extra instructions</label>
+        <textarea id="recreatePrompt" rows="2" class="input" placeholder="match colors and layout as close as possible..."></textarea>
+        <label class="lbl">Groq API Key</label>
+        <input type="password" id="apiKeyRecreate" class="input" placeholder="gsk_..." />
+        <button id="recreateBtn" class="btn neon full">recreate with groq</button>
+        <div id="recreateStatus" class="status"></div>
+      </div>
+    </section>
+
+    <!-- EXPORT -->
+    <section id="tab-export" class="panel hidden">
+      <div class="block">
+        <label class="lbl">Groq API Key</label>
+        <input type="password" id="apiKeyGen" class="input" placeholder="gsk_..." />
+        <label class="lbl">output</label>
+        <select id="targetLang" class="input">
+          <option value="frida">Frida JavaScript</option>
+          <option value="imgui-cpp">ImGui C++</option>
+          <option value="html">HTML + CSS + JS</option>
+          <option value="react">React</option>
+          <option value="lua">Lua</option>
+        </select>
+        <button id="runGenBtn" class="btn neon full">generate template</button>
+        <div id="genStatus" class="status"></div>
+        <pre id="codeOut" class="code hidden"></pre>
+        <button id="copyBtn" class="btn ghost full hidden">copy code</button>
+      </div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
